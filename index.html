@@ -365,6 +365,37 @@ select option{background:#0a0b14}
 footer.site::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--grad2);opacity:.5}
 .giant svg{stroke:url(#lg-grad);stroke-opacity:.42}
 
+/* Journey: a horizontal rail of milestone photos */
+#journey{overflow-x:clip}
+.rail{--cw:clamp(250px,24vw,360px);--edge:max(var(--gut),calc((100% - 1280px) / 2));position:relative;display:flex;align-items:flex-start;gap:clamp(16px,1.8vw,26px);margin:0;padding:6px var(--edge) 30px;list-style:none;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--edge);scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail:focus-visible{outline:1px solid var(--c3);outline-offset:-2px}
+.moment{flex:none;width:var(--cw);scroll-snap-align:start}
+.moment.wide{width:calc(var(--cw) * 1.875)}
+.moment figure{margin:0}
+.shot{position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid rgba(160,150,255,.2);background:var(--card);transition:border-color .5s,box-shadow .6s}
+.moment.wide .shot{aspect-ratio:3/2}
+.shot img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) brightness(.9);transition:filter .7s,transform 1.4s var(--ease)}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,4,10,.35),transparent 26%,transparent 66%,rgba(3,4,10,.5));pointer-events:none}
+.shot .n{position:absolute;z-index:1;left:12px;top:12px;padding:6px 8px;border:1px solid rgba(255,255,255,.2);background:rgba(3,4,10,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:500 11px/1 var(--mono);letter-spacing:.18em;color:#fff}
+.moment:hover .shot{border-color:rgba(160,150,255,.5);box-shadow:0 30px 90px -40px rgba(120,100,255,.55)}
+.moment:hover .shot img{filter:saturate(1.04) brightness(1);transform:scale(1.035)}
+.moment figcaption{padding:20px 2px 0}
+.moment .k{font:500 11px/1.5 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#a9a6ff}
+.moment h3{margin-top:10px;font-size:clamp(19px,1.6vw,22px)}
+.moment .t{margin-top:8px;max-width:32em;font-size:15px;line-height:1.55;color:var(--mute)}
+.moment .t a{display:inline-block;margin-top:10px;font:500 12px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#fff;border-bottom:1px solid var(--c3)}
+.rail-ctl{display:flex;align-items:center;gap:clamp(16px,2vw,24px);margin-top:6px}
+.rail-count{min-width:70px;font:500 12px/1 var(--mono);letter-spacing:.18em;color:var(--dim)}
+.rail-count b{font-weight:500;color:#fff}
+.rail-bar{position:relative;flex:1;height:1px;background:var(--line)}
+.rail-bar i{position:absolute;left:0;top:-.5px;width:100%;height:2px;background:var(--grad2);transform-origin:left;transform:scaleX(var(--p,.2));transition:transform .25s}
+.rail-btns{display:flex;gap:8px}
+.rb{display:grid;place-items:center;width:46px;height:46px;padding:0;border:1px solid var(--line);background:transparent;color:#fff;font-size:18px;line-height:1;cursor:pointer;transition:border-color .3s,background .3s,opacity .3s}
+.rb:hover:not(:disabled){border-color:rgba(160,150,255,.6);background:rgba(120,100,255,.12)}
+.rb:disabled{opacity:.3;cursor:default}
+@media(max-width:700px){.rail{--cw:min(76vw,320px)}.moment.wide{width:min(calc(var(--cw) * 1.875),88vw)}.rail-count{min-width:0}}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}.say .w{color:#fff}}
 </style>
 </head>
@@ -379,7 +410,7 @@ footer.site::before{content:"";position:absolute;left:0;right:0;top:-1px;height:
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="Autonova AI, back to top"><svg viewBox="0 0 479.24 119.65" aria-hidden="true"><use href="#logo"/></svg></a>
   <nav class="links" aria-label="Sections">
-    <a href="#services">Services</a><a href="#agents">Agents</a><a href="#process">Process</a><a href="#work">Work</a><a href="#founder">Founder</a><a href="#podcast">Podcast</a>
+    <a href="#services">Services</a><a href="#agents">Agents</a><a href="#process">Process</a><a href="#work">Work</a><a href="#founder">Founder</a><a href="#journey">Journey</a><a href="#podcast">Podcast</a>
   </nav>
   <div class="right">
     <a class="btn sm" href="#contact">Start a project</a>
@@ -390,7 +421,7 @@ footer.site::before{content:"";position:absolute;left:0;right:0;top:-1px;height:
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Menu">
   <button class="x" id="close" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15" stroke="currentColor" stroke-width="1.6"/></svg></button>
-  <a href="#services">Services</a><a href="#agents">Agents</a><a href="#process">Process</a><a href="#work">Work</a><a href="#founder">Founder</a><a href="#podcast">Podcast</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+  <a href="#services">Services</a><a href="#agents">Agents</a><a href="#process">Process</a><a href="#work">Work</a><a href="#founder">Founder</a><a href="#journey">Journey</a><a href="#podcast">Podcast</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
   <a class="btn solid" href="#contact">Start a project</a>
 </aside>
 
@@ -525,10 +556,54 @@ footer.site::before{content:"";position:absolute;left:0;right:0;top:-1px;height:
   </div>
 </section>
 
+<section class="band" id="journey" data-tone="dark">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="idx"><span>06</span>In the field</p><h2>Off the screen.</h2></div>
+      <p class="lede">Workshops we've led, rooms we've built in, and the people who backed us from the start.</p>
+    </div>
+  </div>
+  <ol class="rail rv" id="rail" tabindex="0" aria-label="Milestones. Scroll sideways to see all seven.">
+      <li class="moment"><figure>
+        <div class="shot"><span class="n" aria-hidden="true">01</span><img src="assets/journey/01-gdg-vit-agents-workshop-640.webp" srcset="assets/journey/01-gdg-vit-agents-workshop-640.webp 640w, assets/journey/01-gdg-vit-agents-workshop-1080.webp 1080w" sizes="(max-width:700px) 76vw, (max-width:1500px) 24vw, 360px" width="640" height="800" loading="lazy" decoding="async" alt="The Autonova team holding a thank-you letter from GDG VIT after the AI agents workshop"></div>
+        <figcaption><p class="k">GDG VIT · Mumbai</p><h3>Teaching at home</h3><p class="t">Invited by GDG VIT to lead a hands-on workshop on building AI agents with n8n, at our own college.</p></figcaption>
+      </figure></li>
+      <li class="moment"><figure>
+        <div class="shot"><span class="n" aria-hidden="true">02</span><img src="assets/journey/02-build-and-grow-hackathon-640.webp" srcset="assets/journey/02-build-and-grow-hackathon-640.webp 640w, assets/journey/02-build-and-grow-hackathon-1080.webp 1080w" sizes="(max-width:700px) 76vw, (max-width:1500px) 24vw, 360px" width="640" height="800" loading="lazy" decoding="async" alt="The team in front of the Build and Grow AI Hackathon 2.0 backdrop"></div>
+        <figcaption><p class="k">GDG Cloud Mumbai · NMIMS MPSTME</p><h3>Top 3 at Build and Grow</h3><p class="t">A top-three finish at Build and Grow AI Hackathon 2.0, run by GDG Cloud Mumbai at NMIMS MPSTME.</p></figcaption>
+      </figure></li>
+      <li class="moment"><figure>
+        <div class="shot"><span class="n" aria-hidden="true">03</span><img src="assets/journey/03-avishkar-booth-640.webp" srcset="assets/journey/03-avishkar-booth-640.webp 640w, assets/journey/03-avishkar-booth-1080.webp 1080w" sizes="(max-width:700px) 76vw, (max-width:1500px) 24vw, 360px" width="640" height="800" loading="lazy" decoding="async" alt="The team at booth 35A, Autonova AI, at Avishkar"></div>
+        <figcaption><p class="k">Avishkar</p><h3>Live on the floor</h3><p class="t">We showed real deployments of our AI calling agents for real estate.</p></figcaption>
+      </figure></li>
+      <li class="moment"><figure>
+        <div class="shot"><span class="n" aria-hidden="true">04</span><img src="assets/journey/04-mentor-dr-suvarna-bhat-640.webp" srcset="assets/journey/04-mentor-dr-suvarna-bhat-640.webp 640w, assets/journey/04-mentor-dr-suvarna-bhat-1080.webp 1080w" sizes="(max-width:700px) 76vw, (max-width:1500px) 24vw, 360px" width="640" height="800" loading="lazy" decoding="async" alt="The team in graduation gowns with Dr. Suvarna Bhat"></div>
+        <figcaption><p class="k">Mentorship</p><h3>Where it started</h3><p class="t">With Dr. Suvarna Bhat, under whose guidance and mentorship we started Autonova AI.</p></figcaption>
+      </figure></li>
+      <li class="moment"><figure>
+        <div class="shot"><span class="n" aria-hidden="true">05</span><img src="assets/journey/05-mumbai-tech-week-640.webp" srcset="assets/journey/05-mumbai-tech-week-640.webp 640w, assets/journey/05-mumbai-tech-week-1080.webp 1080w" sizes="(max-width:700px) 76vw, (max-width:1500px) 24vw, 360px" width="640" height="800" loading="lazy" decoding="async" alt="At Mumbai Tech Week, beside a wall that reads Warning: big ideas in progress"></div>
+        <figcaption><p class="k">Mumbai Tech Week</p><h3>Conversations with builders</h3><p class="t">Collaborated with and interviewed founders across the AI space.<br><a href="https://www.instagram.com/aryannate/" target="_blank" rel="noopener">Interviews on Instagram ↗</a></p></figcaption>
+      </figure></li>
+      <li class="moment wide"><figure>
+        <div class="shot"><span class="n" aria-hidden="true">06</span><img src="assets/journey/06-ficci-flo-mumbai-police-1200.webp" srcset="assets/journey/06-ficci-flo-mumbai-police-1200.webp 1200w, assets/journey/06-ficci-flo-mumbai-police-2016.webp 2016w" sizes="(max-width:700px) 88vw, 45vw" width="1200" height="800" loading="lazy" decoding="async" alt="The team holding certificates with Mumbai Police officers and FICCI FLO Mumbai"></div>
+        <figcaption><p class="k">FICCI FLO Mumbai · Mumbai Police</p><h3>Policing the Future</h3><p class="t">With FICCI FLO Mumbai, we ran a session on AI competency for the Mumbai Police.</p></figcaption>
+      </figure></li>
+      <li class="moment"><figure>
+        <div class="shot"><span class="n" aria-hidden="true">07</span><img src="assets/journey/07-registration-day-640.webp" srcset="assets/journey/07-registration-day-640.webp 640w, assets/journey/07-registration-day-1080.webp 1080w" sizes="(max-width:700px) 76vw, (max-width:1500px) 24vw, 360px" width="640" height="800" loading="lazy" decoding="async" alt="The team holding the stamped agreement on the day Autonova AI was registered"></div>
+        <figcaption><p class="k">Registration</p><h3>Day one, on paper</h3><p class="t">The day Autonova AI became an officially registered business.</p></figcaption>
+      </figure></li>
+  </ol>
+  <div class="wrap rail-ctl">
+    <p class="rail-count" aria-hidden="true"><b id="rail-i">01</b> / 07</p>
+    <div class="rail-bar" aria-hidden="true"><i id="rail-p"></i></div>
+    <div class="rail-btns"><button class="rb" id="rail-prev" type="button" aria-label="Previous milestone" aria-controls="rail">←</button><button class="rb" id="rail-next" type="button" aria-label="Next milestone" aria-controls="rail">→</button></div>
+  </div>
+</section>
+
 <section class="band" id="podcast" data-tone="dark">
   <div class="wrap">
     <div class="pod-head">
-      <div><p class="idx"><span>06</span>Podcast</p><h2>In conversation.</h2></div>
+      <div><p class="idx"><span>07</span>Podcast</p><h2>In conversation.</h2></div>
       <p class="lede">Aryan Nate joins a long-form podcast conversation. Press play to watch the full episode.</p>
     </div>
     <div class="player rv" id="player">
@@ -541,7 +616,7 @@ footer.site::before{content:"";position:absolute;left:0;right:0;top:-1px;height:
 
 <section class="band" id="faq" data-tone="dark">
   <div class="wrap faq">
-    <div><p class="idx"><span>07</span>FAQ</p><h2>Frequently asked.</h2><p class="lede">Something else on your mind? Write to <a href="mailto:autonovawork@gmail.com">autonovawork@gmail.com</a>.</p></div>
+    <div><p class="idx"><span>08</span>FAQ</p><h2>Frequently asked.</h2><p class="lede">Something else on your mind? Write to <a href="mailto:autonovawork@gmail.com">autonovawork@gmail.com</a>.</p></div>
     <div id="faqs">
       <details open><summary>What kind of projects do you take on?<span class="pm" aria-hidden="true"></span></summary><p>AI-native brand systems: autonomous agents, automations, SaaS tools, content engines and websites. We're selective: small batches, deep collaboration.</p></details>
       <details><summary>How long does a typical engagement take?<span class="pm" aria-hidden="true"></span></summary><p>Discovery to launch usually runs 4 to 10 weeks depending on scope. Agents and ongoing ops continue beyond launch as a retainer.</p></details>
@@ -554,7 +629,7 @@ footer.site::before{content:"";position:absolute;left:0;right:0;top:-1px;height:
 
 <section class="cta" id="contact" data-tone="dark">
   <div class="wrap">
-    <p class="idx" style="justify-content:center"><span>08</span>Contact</p>
+    <p class="idx" style="justify-content:center"><span>09</span>Contact</p>
     <h2 class="big">Ready for<br><span class="gt">launch?</span></h2>
     <p class="lede">Tell us what you're building. We read every message. Real humans, not bots, for now.</p>
     <div class="horizon" aria-hidden="true"><div class="planet"></div></div>
@@ -582,7 +657,7 @@ footer.site::before{content:"";position:absolute;left:0;right:0;top:-1px;height:
   <div class="wrap fgrid">
     <div><a class="brand" href="#top" aria-label="Autonova AI, back to top"><svg viewBox="0 0 479.24 119.65" aria-hidden="true"><use href="#logo"/></svg></a><p>AI · Automation · Studio. Agents, automations, SaaS tools, content and cinematic web, from Mumbai to everywhere.</p></div>
     <div><h4>Studio</h4><a href="#services">Services</a><a href="#agents">Agent layer</a><a href="#process">Process</a><a href="#work">Work</a></div>
-    <div><h4>Read</h4><a href="#founder">Founder</a><a href="#founder">Press</a><a href="#podcast">Podcast</a><a href="#faq">FAQ</a></div>
+    <div><h4>Read</h4><a href="#founder">Founder</a><a href="#founder">Press</a><a href="#journey">Journey</a><a href="#podcast">Podcast</a><a href="#faq">FAQ</a></div>
     <div><h4>Reach</h4><a href="mailto:autonovawork@gmail.com">autonovawork@gmail.com</a><span>Mumbai · Remote · Worldwide</span><span>Careers: we hire small, ship loud and protect the craft.</span></div>
   </div>
   <div class="giant" aria-hidden="true"><svg viewBox="0 0 479.24 119.65"><use href="#logo"/></svg></div>
@@ -716,6 +791,27 @@ const countIO = new IntersectionObserver(es => {
 if (!RM) $$('[data-to]').forEach(el => countIO.observe(el));
 
 /* Reveal on scroll */
+/* Journey rail: arrow buttons, progress line and counter */
+const rail = $('#rail');
+if (rail) {
+  const cards = [...rail.children], prev = $('#rail-prev'), next = $('#rail-next'), bar = $('#rail-p'), ci = $('#rail-i');
+  const edge = () => parseFloat(getComputedStyle(rail).paddingLeft) || 0;
+  const max = () => rail.scrollWidth - rail.clientWidth;
+  const at = () => { const x = rail.scrollLeft + 8; let k = 0; cards.forEach((c, i) => { if (c.offsetLeft - edge() <= x) k = i; }); return k; };
+  const upd = () => {
+    const m = max(), x = rail.scrollLeft;
+    bar.style.setProperty('--p', rail.scrollWidth ? Math.min(1, (x + rail.clientWidth) / rail.scrollWidth).toFixed(3) : 1);
+    ci.textContent = String((x >= m - 4 ? cards.length - 1 : at()) + 1).padStart(2, '0');
+    prev.disabled = x <= 4; next.disabled = x >= m - 4;
+  };
+  const go = d => { const k = clamp(at() + d, 0, cards.length - 1); rail.scrollTo({ left: cards[k].offsetLeft - edge(), behavior: RM ? 'auto' : 'smooth' }); };
+  prev.addEventListener('click', () => go(-1));
+  next.addEventListener('click', () => go(1));
+  rail.addEventListener('scroll', upd, { passive: true });
+  addEventListener('resize', upd);
+  upd();
+}
+
 const rvIO = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); rvIO.unobserve(e.target); } }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
 $$('.rv').forEach((el, i) => { el.style.transitionDelay = (el.closest('.bento') ? (i % 3) * 90 : 0) + 'ms'; rvIO.observe(el); });
 

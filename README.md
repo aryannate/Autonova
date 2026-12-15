@@ -10,6 +10,7 @@ assets/favicon.svg            browser tab icon (also favicon.png, apple-touch-ic
 assets/autonova-logo-*.svg    full logo, white and black versions
 assets/autonova-mark-*.svg    logo mark only, white and black versions
 assets/team/aryan-nate-bw.jpg founder portrait
+assets/journey/               milestone photos (WebP, two sizes each)
 ```
 
 ## Run it locally
