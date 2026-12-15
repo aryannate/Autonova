@@ -9,7 +9,7 @@ index.html                    the whole page
 assets/favicon.svg            browser tab icon (also favicon.png, apple-touch-icon.png)
 assets/autonova-logo-*.svg    full logo, white and black versions
 assets/autonova-mark-*.svg    logo mark only, white and black versions
-assets/team/aryan-nate-bw.jpg founder portrait
+assets/team/                  founder portrait (WebP, two sizes)
 assets/journey/               milestone photos (WebP, two sizes each)
 ```
 
