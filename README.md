@@ -11,7 +11,19 @@ assets/autonova-logo-*.svg    full logo, white and black versions
 assets/autonova-mark-*.svg    logo mark only, white and black versions
 assets/team/                  founder portrait (WebP, two sizes)
 assets/journey/               milestone photos (WebP, two sizes each)
+assets/motion/                scroll motion layer (panthers-motion.js and .css)
+assets/vendor/                GSAP 3.15.1, ScrollTrigger and Lenis 1.3.30, self-hosted
 ```
+
+## Scroll motion
+
+On desktop, Lenis smooths wheel scrolling and anchor links. Sections, cards, list rows and photos fade up as they enter the viewport. The founder portrait and the milestone photos open with a mask wipe. Phones and tablets keep native scrolling but still get the reveals. Visitors whose system asks for reduced motion get no smooth scroll and no reveals.
+
+- Everything added for this sits between `<!-- pm:start -->` and `<!-- pm:end -->` comments in `index.html` (one block in `<head>`, one before `</body>`). The four hero elements also carry a `data-hero-ui` attribute.
+- To switch the motion off without deleting anything, add `data-motion="reduced"` to the `<html>` tag. To remove it completely, delete both blocks and the `assets/motion/` and `assets/vendor/` folders.
+- What gets revealed is the selector list in the `reveal` array of `PanthersMotion.init(...)`.
+- `assets/motion/panthers-motion.js` has one local change: elements that are already out of view when a reveal batch fires (after an anchor jump or a link such as `/#contact`) are shown at once, so the section on screen does not wait behind them. Search for "Local patch" in that file.
+- Licenses: Lenis is MIT (see `assets/vendor/LICENSE-lenis.txt`). GSAP is under GreenSock's Standard "no charge" license (https://gsap.com/standard-license), which allows use on commercial websites.
 
 ## Run it locally
 

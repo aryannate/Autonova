@@ -1,0 +1,294 @@
+/*!
+ * Panthers Motion v1: premium motion layer (CSS part).
+ * Values extracted from panthers.agency (GSAP 3.15.1 + Lenis 1.3.30 build, Dec 2026).
+ * Pair with panthers-motion.js. Every rule is scoped to pm- classes or data hooks,
+ * so nothing here restyles the host site until an element is opted in.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 1. Motion tokens                                                    */
+/* ------------------------------------------------------------------ */
+:root {
+  --pm-ease-appear: cubic-bezier(.12, .23, .5, 1);   /* GSAP default ease on the source site */
+  --pm-ease-ui: cubic-bezier(.44, 0, .56, 1);        /* hovers, colors, folds */
+  --pm-ease-roll: cubic-bezier(.65, 0, .35, 1);      /* letter-roll hover */
+  --pm-ease-mask: cubic-bezier(.77, 0, .175, 1);     /* header, page transition, wipes */
+  --pm-ease-strike: cubic-bezier(.16, 1, .3, 1);
+  --pm-ease-drift: cubic-bezier(.37, 0, .63, 1);
+  --pm-ease-exit: cubic-bezier(.7, 0, .84, 0);
+  --pm-ease-shot: cubic-bezier(.45, 0, .55, 1);      /* screenshot auto-scroll */
+
+  --pm-ink: #000;
+  --pm-paper: #fff;
+  --pm-grey: #a7a7a7;
+  --pm-line: #0000001f;
+  --pm-stage: #0b0b0b;                               /* page-transition backdrop */
+  --pm-pt-gradient: linear-gradient(#ff6a13 0%, #ff8a2a 30%, #ffb347 65%, #ffe08a 100%);
+  --pm-pt-ink: #000;
+  --pm-cursor-bg: #fff;
+  --pm-cursor-fg: #000;
+  --pm-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --pm-roll-lh: 1.2em;
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. Lenis smooth scroll (official lenis.css, inlined)                */
+/* ------------------------------------------------------------------ */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent], .lenis [data-lenis-prevent-wheel], .lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-vertical], .lenis [data-lenis-prevent-horizontal] { overscroll-behavior: contain; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+/* ------------------------------------------------------------------ */
+/* 3. Pre-JS hidden states (only when html.pm-js is set by the snippet) */
+/*    A failsafe animation un-hides content if the runtime never boots. */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  .pm-js:not([data-motion="reduced"]) [data-reveal]:not([data-revealed]) { opacity: 0; transform: translateY(40px); }
+  .pm-js:not([data-motion="reduced"]) [data-hero-ui]:not([data-revealed]) { opacity: 0; transform: translateY(20px); }
+  .pm-js:not(.pm-ready) [data-reveal], .pm-js:not(.pm-ready) [data-hero-ui] { animation: pm-failsafe .01s linear 3.5s forwards; }
+}
+@keyframes pm-failsafe { to { opacity: 1; transform: none; } }
+/* After the reveal the element falls back to its own stylesheet values (opacity, transform). */
+
+/* ------------------------------------------------------------------ */
+/* 4. Scroll-scrubbed text                                             */
+/* ------------------------------------------------------------------ */
+.pm-word { display: inline-block; white-space: nowrap; }
+[data-scrub] .pm-char { opacity: .4; }
+
+/* ------------------------------------------------------------------ */
+/* 5. Letter-roll hover (CTA, nav, bracket links)                      */
+/*    text-shadow draws the duplicate glyph 1.2em below: no extra DOM. */
+/* ------------------------------------------------------------------ */
+.pm-roll {
+  display: inline-flex;
+  overflow: hidden;
+  height: var(--pm-roll-lh);
+  line-height: var(--pm-roll-lh);
+  white-space: nowrap;
+  text-shadow: 0 var(--pm-roll-lh) currentColor;
+  vertical-align: bottom;
+}
+.pm-roll > span {
+  display: block;
+  white-space: pre;
+  transition: transform .4s var(--pm-ease-roll);
+  transition-delay: calc(var(--i, 0) * 25ms);
+}
+@media (hover: hover) {
+  .pm-roll-host:hover .pm-roll > span,
+  .pm-roll-host:focus-visible .pm-roll > span { transform: translateY(calc(var(--pm-roll-lh) * -1)); }
+}
+
+/* ------------------------------------------------------------------ */
+/* 6. Odometer counters                                                */
+/* ------------------------------------------------------------------ */
+/* Height follows the host line-height (--pm-odo-h set by JS); each digit slot keeps the original glyph width. */
+.pm-odo-row { display: inline-flex; align-items: flex-start; vertical-align: top; }
+.pm-odo { display: inline-block; height: var(--pm-odo-h, 1em); line-height: var(--pm-odo-h, 1em); overflow: hidden; }
+.pm-odo-strip { display: flex; flex-direction: column; align-items: center; }
+.pm-odo-strip > span { height: var(--pm-odo-h, 1em); line-height: var(--pm-odo-h, 1em); }
+.pm-odo-static { line-height: var(--pm-odo-h, 1em); }
+
+/* ------------------------------------------------------------------ */
+/* 7. Cursor label  ([VIEW], [NEXT], ...)                              */
+/* ------------------------------------------------------------------ */
+.pm-cursor {
+  position: fixed; top: 0; left: 0; z-index: 9990;
+  pointer-events: none; opacity: 0; white-space: nowrap;
+  background: var(--pm-cursor-bg); color: var(--pm-cursor-fg);
+  padding: 2px 4px;
+  font: 400 12px/1.3 var(--pm-mono); letter-spacing: -.05em; text-transform: uppercase;
+  transition: opacity .2s linear;
+}
+.pm-cursor[data-on="1"] { opacity: 1; }
+@media (hover: none) { .pm-cursor { display: none; } }
+
+/* ------------------------------------------------------------------ */
+/* 8. Header hide-on-scroll (+ optional difference-blend invert)       */
+/* ------------------------------------------------------------------ */
+.pm-header { transition: transform .6s var(--pm-ease-mask); }
+.pm-header[data-pm-hidden] { transform: translateY(calc(-100% - 22px)); }
+.pm-header-invert { mix-blend-mode: difference; color: #fff; }
+
+/* ------------------------------------------------------------------ */
+/* 9. Small UI hovers                                                  */
+/* ------------------------------------------------------------------ */
+.pm-underline {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size .4s var(--pm-ease-ui);
+  text-decoration: none;
+}
+.pm-underline:hover, .pm-underline:focus-visible { background-size: 100% 1px; }
+.pm-row-line { transition: border-color .3s var(--pm-ease-ui); }
+.pm-row-line:hover, .pm-row-line[open], .pm-row-line[data-open] { border-top-color: var(--pm-ink); }
+.pm-field { transition: border-color .3s var(--pm-ease-ui); }
+.pm-field:focus { border-bottom-color: var(--pm-ink); }   /* the site's own focus outline is kept */
+.pm-dim-group > * { transition: color .35s var(--pm-ease-ui), opacity .35s var(--pm-ease-ui); }
+@media (hover: hover) {
+  .pm-dim-group:hover > * { opacity: .45; }
+  .pm-dim-group:hover > *:hover, .pm-dim-group > *:focus-visible { opacity: 1; }
+}
+html.pm-selection ::selection { background: var(--pm-ink); color: var(--pm-paper); }
+
+/* 10. Hover-expand strips: handled in JS (hover-only, restores the site's own widths). */
+
+/* ------------------------------------------------------------------ */
+/* 11. Marquee                                                         */
+/* ------------------------------------------------------------------ */
+.pm-marquee-clip { overflow: clip; }
+.pm-marquee-track {
+  display: flex; flex-wrap: nowrap; width: max-content;
+  animation: pm-marquee var(--pm-marquee-dur, 79s) linear infinite;
+}
+.pm-marquee-track > * { flex: none; }
+.pm-marquee-clip:hover .pm-marquee-track { animation-play-state: paused; }
+@keyframes pm-marquee { to { transform: translateX(-50%); } }
+
+/* ------------------------------------------------------------------ */
+/* 12. Screenshot auto-scroll inside a clipped frame                   */
+/* ------------------------------------------------------------------ */
+.pm-autoscroll { overflow: hidden; }
+.pm-autoscroll > img, .pm-autoscroll > picture > img, .pm-autoscroll .pm-autoscroll-img {
+  transform: translateY(0);
+  transition: transform 1.2s var(--pm-ease-mask);
+  will-change: transform;
+}
+.pm-autoscroll.pm-autoscroll-on .pm-autoscroll-img {
+  transform: translateY(var(--pm-shift, 0px));
+  transition: transform var(--pm-autoscroll-dur, 7s) var(--pm-ease-shot);
+}
+
+/* ------------------------------------------------------------------ */
+/* 13. Slideshow wipe                                                  */
+/* ------------------------------------------------------------------ */
+.pm-slides { display: grid; overflow: hidden; }
+.pm-slides > * { grid-area: 1 / 1; opacity: 0; }
+.pm-slides > [data-prev] { opacity: 1; z-index: 1; }
+.pm-slides > [data-on] { opacity: 1; z-index: 2; }
+.pm-slides > [data-anim] { animation: pm-slide-wipe 1s var(--pm-ease-mask) both; }
+@keyframes pm-slide-wipe {
+  0% { clip-path: inset(100% 0% 0%); transform: scale(1.12); }
+  to { clip-path: inset(0%); transform: scale(1); }
+}
+
+/* ------------------------------------------------------------------ */
+/* 14. Browser-frame card (used by hero 3D cards and optional frames)  */
+/* ------------------------------------------------------------------ */
+.pm-shot {
+  --accent: #888;
+  background: color-mix(in oklab, var(--accent) 22%, #eeeeec);
+  display: grid; place-items: center; width: 100%; height: 100%; overflow: hidden;
+}
+.pm-shot-win {
+  width: calc(100% - 2 * var(--pm-shot-inset, 14px));
+  height: calc(100% - 2 * var(--pm-shot-inset, 14px));
+  background: #fff; display: flex; flex-direction: column;
+  box-shadow: 0 0 0 1px #00000014, 0 24px 60px -28px #00000073;
+}
+.pm-shot-bar { height: 12px; flex: none; display: flex; align-items: center; gap: 3px; padding: 0 5px; background: #f3f3f3; border-bottom: 1px solid #0000000f; }
+.pm-shot-bar i { width: 3px; height: 3px; border-radius: 50%; background: #cfcfcf; }
+.pm-shot-view { flex: 1; position: relative; overflow: hidden; }
+.pm-shot-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
+
+/* ------------------------------------------------------------------ */
+/* 15. Hero 3D card spinner                                            */
+/* ------------------------------------------------------------------ */
+.pm-hero3d { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.pm-hero3d[data-layer="behind"] { z-index: -1; }
+.pm-hero3d-host { isolation: isolate; }
+.pm-hero3d-appear { --hs: .42; flex: none; transform: scale(var(--hs)); }
+@media (min-width: 380px)  { .pm-hero3d-appear { --hs: .5; } }
+@media (min-width: 480px)  { .pm-hero3d-appear { --hs: .68; } }
+@media (min-width: 810px)  { .pm-hero3d-appear { --hs: .82; } }
+@media (min-width: 1200px) { .pm-hero3d-appear { --hs: 1; } }
+@media (min-width: 1800px) { .pm-hero3d-appear { --hs: 1.2; } }
+@media (max-height: 520px) and (orientation: landscape) { .pm-hero3d-appear { --hs: .38; } }
+.pm-hero3d-stage { transform-style: preserve-3d; transform: perspective(1200px); }
+.pm-hero3d-spinner {
+  position: relative; width: 678px; height: 363px; transform-style: preserve-3d;
+  transform: scale(.8) rotate(-20deg) rotateX(-40deg) rotateY(0);
+}
+.pm-hero3d-page {
+  position: absolute; top: 50%; left: 50%;
+  width: calc(var(--pm-card-w, 290px) + 24px); height: var(--pm-card-h, 363px);
+  padding-left: 24px; transform-origin: 0%; backface-visibility: visible;
+}
+.pm-hero3d-card { width: var(--pm-card-w, 290px); height: var(--pm-card-h, 363px); backface-visibility: visible; }
+.pm-hero3d-card > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ------------------------------------------------------------------ */
+/* 16. Page transition overlay                                         */
+/* ------------------------------------------------------------------ */
+.pm-pt {
+  --pt-s: .9; --pt-r: 14px; --pt-gap: 10px;
+  position: fixed; inset: 0; z-index: 2147483000; overflow: hidden;
+  pointer-events: none; visibility: hidden; opacity: 0;
+}
+.pm-pt-stack {
+  position: absolute; display: flex; flex-direction: column; gap: var(--pt-gap);
+  top: calc(100% * (1 - var(--pt-s)) / 2);
+  left: calc(100% * (1 - var(--pt-s)) / 2);
+  right: calc(100% * (1 - var(--pt-s)) / 2);
+  will-change: transform;
+}
+.pm-pt-card { height: calc(100vh * var(--pt-s)); height: calc(100svh * var(--pt-s)); background: var(--pm-paper); border-radius: var(--pt-r); transform-origin: 50%; }
+.pm-pt-label {
+  height: clamp(200px, 42vh, 460px); border-radius: var(--pt-r);
+  padding: clamp(12px, 1.6vw, 20px); background: var(--pm-pt-gradient); color: var(--pm-pt-ink);
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.pm-pt-row, .pm-pt-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.pm-pt-row, .pm-pt-meta { font: 400 12px/1.3 var(--pm-mono); letter-spacing: -.05em; text-transform: uppercase; }
+.pm-pt-meta { color: #0009; flex: none; }
+.pm-pt-big {
+  min-width: 0; overflow-wrap: anywhere; text-transform: uppercase;
+  font-size: clamp(28px, 4.4vw, 64px); font-weight: 500; letter-spacing: -.04em; line-height: 1;
+}
+@media (max-width: 809px) { .pm-pt-bottom { flex-direction: column; align-items: flex-start; } }
+/* Arrival placeholder for multi-page sites: drawn by CSS before JS boots, so no flash. */
+html.pm-pt-in::before, html.pm-pt-in::after {
+  content: ""; position: fixed; z-index: 2147482999; pointer-events: none;
+  animation: pm-cover-failsafe .01s linear 3s forwards;   /* never stuck if the runtime fails */
+}
+@keyframes pm-cover-failsafe { to { opacity: 0; visibility: hidden; } }
+html.pm-pt-in::before { inset: 0; background: var(--pm-stage); }
+html.pm-pt-in::after { inset: 5vh 5vw auto; height: 90vh; height: 90svh; background: var(--pm-paper); border-radius: 14px; }
+
+/* ------------------------------------------------------------------ */
+/* 17. Preloader                                                       */
+/* ------------------------------------------------------------------ */
+.pm-pre { position: fixed; inset: 0; z-index: 2147483001; background: #000; color: #fff; }
+.pm-pre-title {
+  position: absolute; inset: 50% 0 auto; transform: translateY(-50%);
+  text-align: center; white-space: nowrap; font-size: 14px; font-weight: 600; letter-spacing: -.05em; line-height: 1;
+}
+.pm-pre-box { position: absolute; right: 20px; bottom: 20px; width: 160px; height: 160px; overflow: hidden; background: #111; }
+.pm-pre-box img { width: 100%; height: 100%; object-fit: cover; }
+html.pm-pre body::before { content: ""; position: fixed; inset: 0; z-index: 2147483001; background: #000; animation: pm-cover-failsafe .01s linear 3s forwards; }
+
+/* ------------------------------------------------------------------ */
+/* 18. Utilities                                                       */
+/* ------------------------------------------------------------------ */
+.pm-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ------------------------------------------------------------------ */
+/* 19. Reduced motion: everything lands in its final state             */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  [data-scrub] .pm-char { opacity: 1; }
+  .pm-roll > span { transition: none; }
+  .pm-marquee-track, .pm-slides > [data-anim] { animation: none; }
+  .pm-header, .pm-autoscroll .pm-autoscroll-img { transition: none; }
+  html.pm-pt-in::before, html.pm-pt-in::after, html.pm-pre body::before { display: none; }
+}
+/* Same final states when the site opts out with <html data-motion="reduced"> (a user toggle or a kill switch). */
+html[data-motion="reduced"] [data-scrub] .pm-char { opacity: 1; }
+html[data-motion="reduced"] .pm-roll > span { transition: none; }
+html[data-motion="reduced"] .pm-marquee-track, html[data-motion="reduced"] .pm-slides > [data-anim] { animation: none; }
+html[data-motion="reduced"] .pm-header, html[data-motion="reduced"] .pm-autoscroll .pm-autoscroll-img { transition: none; }
+html[data-motion="reduced"].pm-pt-in::before, html[data-motion="reduced"].pm-pt-in::after, html[data-motion="reduced"].pm-pre body::before { display: none; }
+html[data-motion="reduced"] [data-reveal], html[data-motion="reduced"] [data-hero-ui] { animation: none; }
