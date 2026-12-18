@@ -71,7 +71,7 @@
     cursor: true,            // [VIEW] label for [data-cursor] targets
     selection: false,        // black/white ::selection
     breakpoints: { tablet: 810, desktop: 1200 },
-    reveal: { start: 'top 88%', stagger: 0.08, y: 40, minImage: 120 },
+    reveal: { start: 'top 88%', stagger: 0.06, y: 18, minImage: 120 },   // Autonova: shorter rise, softer stagger
     map: {},                 // selector map, see references/motion-spec.md
     pageTransition: false,   // { main, meta, navigate(url), pages:[{href,name}], exclude }
     preloader: false,        // { title, images:[...], once:true }
@@ -575,7 +575,7 @@
             else gsap.set(el, { opacity: 0, y: opts.reveal.y });
             var p = mediaParts(el, opts.reveal.minImage);
             el.__pmParts = p;
-            if (p.clip.length) { gsap.set(p.clip, { clipPath: 'inset(100% 0% 0% 0%)' }); gsap.set(p.grow, { scale: 1.18 }); }
+            if (p.clip.length) { gsap.set(p.clip, { clipPath: 'inset(100% 0% 0% 0%)' }); gsap.set(p.grow, { scale: 1.06 }); }
           });
           var playReveal = function (batch) {
             batch = batch.filter(function (el) { if (el.__pmPlaying) return false; el.__pmPlaying = true; return true; });
@@ -597,13 +597,13 @@
                 var b = el.getBoundingClientRect();
                 if (b.bottom <= 0 || b.right <= 0 || b.left >= window.innerWidth) { done(); return; }
                 var r = (slot++) * opts.reveal.stagger;
-                tl.to(el, { opacity: own.opacity, duration: 0.75, ease: 'power2.in', overwrite: true }, r);
-                if (!own.transform || own.transform === 'none') tl.to(el, { y: 0, duration: 0.95, ease: 'power2.in' }, r);
+                tl.to(el, { opacity: own.opacity, duration: 1.1, ease: 'power2.out', overwrite: true }, r);
+                if (!own.transform || own.transform === 'none') tl.to(el, { y: 0, duration: 1.3, ease: 'power3.out' }, r);
                 if (p.clip.length) {
-                  tl.to(p.clip, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.95, ease: 'power2.in' }, r)
-                    .to(p.grow, { scale: 1, duration: 1.15, ease: 'power2.in' }, r + 0.08);
+                  tl.to(p.clip, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'power3.out' }, r)
+                    .to(p.grow, { scale: 1, duration: 1.7, ease: 'power3.out' }, r + 0.08);
                 }
-                tl.call(done, null, r + (p.clip.length ? 1.23 : 0.95));
+                tl.call(done, null, r + (p.clip.length ? 1.78 : 1.3));
               });
             });
           };
@@ -787,11 +787,11 @@
       if (!els.length) return;
       if (reduced) { els.forEach(function (e) { e.setAttribute('data-revealed', ''); }); return; }
       var own = els.map(ownStyle);
-      els.forEach(function (e, i) { e.__pmOwnOp = own[i].opacity; gsap.set(e, own[i].moved ? { opacity: 0.001 } : { opacity: 0.001, y: 20 }); });
+      els.forEach(function (e, i) { e.__pmOwnOp = own[i].opacity; gsap.set(e, own[i].moved ? { opacity: 0.001 } : { opacity: 0.001, y: 14 }); });
       whenReady(function () {
         els.forEach(function (e, i) {
           e.setAttribute('data-revealed', '');
-          var v = { opacity: own[i].opacity, duration: 0.9, delay: 0.15 + i * 0.08, ease: 'power2.in',
+          var v = { opacity: own[i].opacity, duration: 1.2, delay: 0.15 + i * 0.08, ease: 'power3.out',
             onComplete: function () { gsap.set(e, { clearProps: 'transform,opacity' }); restoreTransition(e); } };
           if (!own[i].moved) v.y = 0;
           gsap.to(e, v);

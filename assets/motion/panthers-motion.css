@@ -46,8 +46,8 @@ html.lenis, html.lenis body { height: auto; }
 /*    A failsafe animation un-hides content if the runtime never boots. */
 /* ------------------------------------------------------------------ */
 @media (prefers-reduced-motion: no-preference) {
-  .pm-js:not([data-motion="reduced"]) [data-reveal]:not([data-revealed]) { opacity: 0; transform: translateY(40px); }
-  .pm-js:not([data-motion="reduced"]) [data-hero-ui]:not([data-revealed]) { opacity: 0; transform: translateY(20px); }
+  .pm-js:not([data-motion="reduced"]) [data-reveal]:not([data-revealed]) { opacity: 0; transform: translateY(18px); }
+  .pm-js:not([data-motion="reduced"]) [data-hero-ui]:not([data-revealed]) { opacity: 0; transform: translateY(14px); }
   .pm-js:not(.pm-ready) [data-reveal], .pm-js:not(.pm-ready) [data-hero-ui] { animation: pm-failsafe .01s linear 3.5s forwards; }
 }
 @keyframes pm-failsafe { to { opacity: 1; transform: none; } }
