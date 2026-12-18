@@ -9,7 +9,7 @@ index.html                    the whole page
 assets/favicon.svg            browser tab icon (also favicon.png, apple-touch-icon.png)
 assets/autonova-logo-*.svg    full logo, white and black versions
 assets/autonova-mark-*.svg    logo mark only, white and black versions
-assets/team/                  founder portrait (WebP, two sizes)
+assets/team/                  founders group photo (WebP, two sizes)
 assets/journey/               milestone photos (WebP, two sizes each)
 assets/motion/                scroll motion layer (panthers-motion.js and .css)
 assets/vendor/                GSAP 3.15.1, ScrollTrigger and Lenis 1.3.30, self-hosted
@@ -17,7 +17,7 @@ assets/vendor/                GSAP 3.15.1, ScrollTrigger and Lenis 1.3.30, self-
 
 ## Scroll motion
 
-On desktop, Lenis smooths wheel scrolling and anchor links. Sections, cards, list rows and photos fade up as they enter the viewport. The founder portrait and the milestone photos open with a mask wipe. Phones and tablets keep native scrolling but still get the reveals. Visitors whose system asks for reduced motion get no smooth scroll and no reveals.
+On desktop, Lenis smooths wheel scrolling and anchor links. Sections, cards, list rows and photos fade up as they enter the viewport. The founders photo and the milestone photos open with a mask wipe. Phones and tablets keep native scrolling but still get the reveals. Visitors whose system asks for reduced motion get no smooth scroll and no reveals.
 
 - Everything added for this sits between `<!-- pm:start -->` and `<!-- pm:end -->` comments in `index.html` (one block in `<head>`, one before `</body>`). The four hero elements also carry a `data-hero-ui` attribute.
 - To switch the motion off without deleting anything, add `data-motion="reduced"` to the `<html>` tag. To remove it completely, delete both blocks and the `assets/motion/` and `assets/vendor/` folders.
